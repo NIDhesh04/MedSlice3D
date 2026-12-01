@@ -1,0 +1,40 @@
+{
+  "cpu_model": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+  "max_threads": 16,
+  "volumes": [
+    {
+      "filename": "CT_Abdo.nii.gz",
+      "dims": [255, 178, 256],
+      "spacing_mm": [1.49375, 1.48955, 1.49414],
+      "min_val": -1024,
+      "max_val": 3302,
+      "load_ms": 294.234,
+      "volume_mb": 22.1631,
+      "peak_rss_mb": 48.5,
+      "thread_scaling": [
+        {"threads": 1, "volume_wl_ms": 14.5448, "mpr_axial_ms": 38.8534, "mpr_sagittal_ms": 79.1358, "mpr_coronal_ms": 22.0063, "mip_axial_ms": 1.33726, "single_axial_ms": 0.080173},
+        {"threads": 2, "volume_wl_ms": 7.25603, "mpr_axial_ms": 16.4123, "mpr_sagittal_ms": 32.6626, "mpr_coronal_ms": 13.1174, "mip_axial_ms": 1.30022, "single_axial_ms": 0.071707},
+        {"threads": 4, "volume_wl_ms": 4.21244, "mpr_axial_ms": 8.31506, "mpr_sagittal_ms": 53.5377, "mpr_coronal_ms": 10.0033, "mip_axial_ms": 0.76239, "single_axial_ms": 0.045166},
+        {"threads": 8, "volume_wl_ms": 3.98843, "mpr_axial_ms": 9.1351, "mpr_sagittal_ms": 24.6494, "mpr_coronal_ms": 5.88172, "mip_axial_ms": 0.350058, "single_axial_ms": 0.034866},
+        {"threads": 16, "volume_wl_ms": 2.35957, "mpr_axial_ms": 4.04183, "mpr_sagittal_ms": 16.9076, "mpr_coronal_ms": 5.02734, "mip_axial_ms": 0.398831, "single_axial_ms": 0.142001}
+      ]
+    },
+    {
+      "filename": "MR_Gd.nii.gz",
+      "dims": [176, 188, 144],
+      "spacing_mm": [0.976562, 0.976562, 1.0026],
+      "min_val": 0,
+      "max_val": 1653,
+      "load_ms": 46.15,
+      "volume_mb": 9.08789,
+      "peak_rss_mb": 48.5,
+      "thread_scaling": [
+        {"threads": 1, "volume_wl_ms": 4.41187, "mpr_axial_ms": 10.025, "mpr_sagittal_ms": 13.3426, "mpr_coronal_ms": 7.63174, "mip_axial_ms": 0.992805, "single_axial_ms": 0.062268},
+        {"threads": 2, "volume_wl_ms": 2.22409, "mpr_axial_ms": 4.46866, "mpr_sagittal_ms": 6.37739, "mpr_coronal_ms": 3.70545, "mip_axial_ms": 0.46637, "single_axial_ms": 0.030108},
+        {"threads": 4, "volume_wl_ms": 1.20383, "mpr_axial_ms": 2.39529, "mpr_sagittal_ms": 3.27975, "mpr_coronal_ms": 2.66911, "mip_axial_ms": 0.465479, "single_axial_ms": 0.027803},
+        {"threads": 8, "volume_wl_ms": 1.23197, "mpr_axial_ms": 2.32342, "mpr_sagittal_ms": 2.92777, "mpr_coronal_ms": 1.98338, "mip_axial_ms": 0.280986, "single_axial_ms": 0.01585},
+        {"threads": 16, "volume_wl_ms": 1.04614, "mpr_axial_ms": 3.03587, "mpr_sagittal_ms": 2.44942, "mpr_coronal_ms": 1.95196, "mip_axial_ms": 0.390726, "single_axial_ms": 0.122614}
+      ]
+    }
+  ]
+}
