@@ -1,0 +1,51 @@
+FROM python:3.11-slim-bookworm AS cpp_builder
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    g++ \
+    zlib1g-dev \
+    libgomp1 \
+    libgtest-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir pybind11
+
+WORKDIR /app
+COPY engine /app/engine
+
+RUN PYBIND_DIR="$(python -m pybind11 --cmakedir)" && \
+    cmake -S /app/engine -B /app/engine/build \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DBUILD_TESTS=ON \
+      -DBUILD_PYTHON_BINDINGS=ON \
+      -Dpybind11_DIR="${PYBIND_DIR}" && \
+    cmake --build /app/engine/build -j"$(nproc)"
+
+
+FROM python:3.11-slim-bookworm AS runtime
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgomp1 \
+    zlib1g \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY server/requirements.txt /app/server/requirements.txt
+RUN pip install --no-cache-dir -r /app/server/requirements.txt
+
+COPY --from=cpp_builder /app/engine/build/medslice_bench /app/engine/build/medslice_bench
+COPY --from=cpp_builder /app/engine/build/medslice_tests /app/engine/build/medslice_tests
+COPY --from=cpp_builder /app/engine/build/_medslice_core*.so /app/server/
+
+COPY ai /app/ai
+COPY server /app/server
+COPY data /app/data
+
+ENV PYTHONPATH="/app:/app/server"
+ENV MEDSLICE_DATA_DIR="/app/data"
+ENV MEDSLICE_MODELS_DIR="/app/ai/models"
+
+EXPOSE 8000
+CMD ["sh", "-c", "uvicorn server.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
