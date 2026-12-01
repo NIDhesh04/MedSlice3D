@@ -1,0 +1,9 @@
+web/node_modules/
+web/dist/
+engine/build/
+**/__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.local
+.DS_Store
