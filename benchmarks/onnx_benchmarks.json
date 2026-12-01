@@ -1,0 +1,34 @@
+{
+  "model": "mateuszbuda/brain-segmentation-pytorch U-Net (256x256, 3-channel)",
+  "scan": "MR_Gd.nii.gz",
+  "volume_dims": [
+    176,
+    188,
+    144
+  ],
+  "slices_evaluated": 12,
+  "intra_op_threads": 4,
+  "fp32": {
+    "precision": "FP32",
+    "model_size_mb": 29.61,
+    "mean_ms": 137.87,
+    "p50_ms": 138.2,
+    "p95_ms": 162.22,
+    "min_ms": 106.79,
+    "peak_rss_mb": 228.73,
+    "runs": 48
+  },
+  "int8": {
+    "precision": "INT8",
+    "model_size_mb": 9.43,
+    "mean_ms": 160.9,
+    "p50_ms": 163.41,
+    "p95_ms": 179.76,
+    "min_ms": 134.26,
+    "peak_rss_mb": 357.23,
+    "runs": 48
+  },
+  "speedup_fp32_over_int8": 0.86,
+  "size_reduction_pct": 68.2,
+  "fp32_int8_dice_agreement": 1.0
+}
