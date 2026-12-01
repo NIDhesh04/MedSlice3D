@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: medslice3d-backend
+    runtime: docker
+    dockerfilePath: ./docker/Dockerfile.backend
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MEDSLICE_DATA_DIR
+        value: /app/data
+      - key: MEDSLICE_MODELS_DIR
+        value: /app/ai/models
+      - key: MEDSLICE_LOW_MEMORY
+        value: "true"
+      - key: MEDSLICE_ORT_THREADS
+        value: "2"
